@@ -1,0 +1,36 @@
+{
+  "test_samples": 15000,
+  "accuracy": 88.55,
+  "precision_macro": 78.73,
+  "recall_macro": 81.88,
+  "f1_macro": 79.76,
+  "f1_weighted": 89.16,
+  "true_distribution": {
+    "Negative": 3537,
+    "Neutral": 1469,
+    "Positive": 9994
+  },
+  "pred_distribution": {
+    "Negative": 3282,
+    "Neutral": 2020,
+    "Positive": 9698
+  },
+  "confusion_matrix": [
+    [
+      2952,
+      455,
+      130
+    ],
+    [
+      206,
+      1013,
+      250
+    ],
+    [
+      124,
+      552,
+      9318
+    ]
+  ],
+  "seconds": 3351
+}
