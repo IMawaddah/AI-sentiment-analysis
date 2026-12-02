@@ -2,7 +2,7 @@
 
 A BERT-based sentiment analysis system that classifies product reviews as **Negative**, **Neutral** or **Positive**, served through a small FastAPI application with a web dashboard.
 
-This is a team project. This repository is a fork of the team repository: [manar321R/AI-sentiment-analysis](https://github.com/manar321R/AI-sentiment-analysis).
+This is a team project developed for the AI System Design course.
 
 ## Features
 
