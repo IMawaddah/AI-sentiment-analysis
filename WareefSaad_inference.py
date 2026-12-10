@@ -5,7 +5,7 @@ from google.colab import drive
 drive.mount('/content/drive')
 
 # Install required libraries (skip if already installed in your env)
-!pip install -q transformers torch scikit-learn pandas seaborn matplotlib
+# Colab only - run in a notebook cell:  !pip install -q transformers torch scikit-learn pandas seaborn matplotlib
 
 # 3.2
 # Import Evaluation Libraries
@@ -47,12 +47,10 @@ if not os.path.exists(TEST_CSV):
     shutil.copy('/content/drive/MyDrive/test_clean.csv', TEST_CSV)
     print("♻️  Restored test_clean.csv from Drive")
 
-test_df = pd.read_csv(TEST_CSV, lineterminator='
-').dropna().reset_index(drop=True)
+test_df = pd.read_csv(TEST_CSV, lineterminator='\n').dropna().reset_index(drop=True)
 
 print(f"✅ Test set size: {len(test_df):,} samples")
-print("
-Class distribution:")
+print("\nClass distribution:")
 print(test_df['label'].value_counts().rename(
     {0: 'Negative', 1: 'Neutral', 2: 'Positive'}
 ))
@@ -71,16 +69,16 @@ assert os.path.isdir(MODEL_DIR), f"❌ Model not found: {MODEL_DIR}"
 
 # Data preparation class (same class used for training to ensure compatibility)
 class SentimentDataset(Dataset):
-    def _init_(self, texts, labels, tokenizer, max_len=128):
+    def __init__(self, texts, labels, tokenizer, max_len=128):
         self.texts = texts.values if hasattr(texts, 'values') else texts
         self.labels = labels.values if hasattr(labels, 'values') else labels
         self.tokenizer = tokenizer
         self.max_len = max_len
 
-    def _len_(self):
+    def __len__(self):
         return len(self.texts)
 
-    def _getitem_(self, item):
+    def __getitem__(self, item):
         text = str(self.texts[item])
         label = self.labels[item]
 
@@ -104,7 +102,7 @@ class SentimentDataset(Dataset):
 
 # Load tokenizer and model
 tokenizer = BertTokenizer.from_pretrained(MODEL_DIR)
-model     = BertForSequenceClassification.from_pretrained(MODEL_DIR, num_labels=NUM_LABELS)
+model     = BertForSequenceClassification.from_pretrained(MODEL_DIR, num_labels=3)
 model     = model.to(DEVICE)
 model.eval()   # ← disable dropout for inference
 
@@ -149,3 +147,35 @@ all_labels = np.array(all_labels)
 
 print("✅ Inference complete.")
 print("Inference file ready")
+
+# 3.6
+# Compute and Print Evaluation Metrics
+# ============================================================
+accuracy  = accuracy_score(all_labels, all_preds)
+precision = precision_score(all_labels, all_preds, average='macro', zero_division=0)
+recall    = recall_score(all_labels,   all_preds, average='macro', zero_division=0)
+macro_f1  = f1_score(all_labels,       all_preds, average='macro', zero_division=0)
+
+print("=" * 52)
+print("         MODEL EVALUATION RESULTS")
+print("=" * 52)
+print(f"  Accuracy         : {accuracy  * 100:.2f} %")
+print(f"  Precision (Macro): {precision * 100:.2f} %")
+print(f"  Recall    (Macro): {recall    * 100:.2f} %")
+print(f"  Macro F1-Score   : {macro_f1  * 100:.2f} %")
+print("=" * 52)
+print(classification_report(all_labels, all_preds, target_names=LABEL_NAMES, zero_division=0))
+
+# 3.7
+# Plot Confusion Matrix
+# ============================================================
+cm = confusion_matrix(all_labels, all_preds)
+fig, ax = plt.subplots(figsize=(7, 5))
+sns.heatmap(cm, annot=True, fmt='d', cmap='Blues',
+            xticklabels=LABEL_NAMES, yticklabels=LABEL_NAMES, ax=ax)
+ax.set_title('Confusion Matrix - Test Set')
+ax.set_xlabel('Predicted Label')
+ax.set_ylabel('True Label')
+plt.tight_layout()
+plt.savefig('confusion_matrix.png', dpi=150)
+plt.show()
