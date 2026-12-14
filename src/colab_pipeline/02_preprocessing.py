@@ -1,3 +1,4 @@
+# Author: Lamar (team member)
 # 1.4
 # Text Preprocessing
 # ============================================================

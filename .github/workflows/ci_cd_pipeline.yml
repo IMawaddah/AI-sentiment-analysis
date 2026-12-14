@@ -81,7 +81,7 @@ jobs:
 
       - name: Run validation on new dataset
         run: |
-          python Toleen_evaluation.py
+          python scripts/ci_validation.py
 
   # ─────────────────────────────────────
   # STAGE 4: Deploy to Production

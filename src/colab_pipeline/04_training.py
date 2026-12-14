@@ -1,3 +1,4 @@
+# Author: Mawadda (team member)
 # 2.6
 # Load BERT and Configure Training
 # ============================================================
