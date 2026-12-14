@@ -1,5 +1,6 @@
+# Author: Toleen (team member)
 # ============================================================
-# student_evaluation.py
+# ci_validation.py
 # Validation script for CI/CD pipeline.
 # Runs basic checks to confirm the pipeline is working.
 # ============================================================

@@ -1,3 +1,4 @@
+# Author: Samiyah (team member)
 # 2.1
 # Mount Drive and Install Libraries
 # ============================================================
