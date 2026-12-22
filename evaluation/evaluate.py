@@ -1,6 +1,6 @@
 """Evaluate the saved BERT sentiment model on the Amazon Cell Phones & Accessories
-test split, reproducing the team's data pipeline (MANAR_data_loading.py +
-Lamar_data_preprocessing.py): first 100,000 non-empty reviews, rating >=4 -> Positive,
+test split, reproducing the team's data pipeline (src/colab_pipeline/01_data_loading.py +
+02_preprocessing.py): first 100,000 non-empty reviews, rating >=4 -> Positive,
 3 -> Neutral, else Negative; 15% stratified test split with random_state=42.
 
 Usage: python evaluate.py <reviews.json> <model_dir> <out_dir> [--limit N]

@@ -17,20 +17,21 @@ This is a team project developed for the AI System Design course.
 
 ```
 .
-├── MANAR_data_loading.py        # Step 1: load and prepare the dataset (Google Colab)
-├── Lamar_data_preprocessing.py  # Step 1: text preprocessing and data splitting
-├── samiyah_model_setup.py       # Step 2: training setup and data loaders
-├── Mawadda_training.py          # Step 2: BERT fine-tuning
-├── WareefSaad_inference.py      # Step 3: inference and evaluation
-├── Toleen_evaluation.py         # Validation script used by the CI/CD pipeline
-├── evaluation/                  # Test-set evaluation script and results
+├── src/colab_pipeline/          # the training pipeline, run in this order in Google Colab
+│   ├── 01_data_loading.py       #   load and label the Amazon reviews
+│   ├── 02_preprocessing.py      #   text cleaning and the 70/15/15 split
+│   ├── 03_model_setup.py        #   oversampling, class weights, dataset class
+│   ├── 04_training.py           #   BERT fine-tuning
+│   └── 05_inference.py          #   predictions and evaluation on the test split
+├── evaluation/                  # reproducible CPU evaluation of the saved model + results
+├── scripts/ci_validation.py     # validation step used by the CI/CD pipeline
 ├── Deployment/                  # FastAPI app, dashboard (index.html) and Dockerfile
-├── tests/                       # Unit tests and load test
+├── tests/                       # unit tests and load test
 ├── .github/workflows/           # CI/CD pipeline
 └── requirements.txt
 ```
 
-The numbered steps (data loading, preprocessing, training, inference) were written as Google Colab notebooks exported to `.py` files, so they expect to run in Colab with Google Drive mounted.
+The files in `src/colab_pipeline/` were written as Google Colab notebook cells and exported to `.py`. They share variables from one step to the next, so run them in order in one Colab session with Google Drive mounted.
 
 ## Results
 
@@ -124,4 +125,13 @@ Python, PyTorch, Hugging Face Transformers, FastAPI, scikit-learn, pandas, Chart
 
 ## Team
 
-Developed by a team of students; see the [contributors page](https://github.com/manar321R/AI-sentiment-analysis/graphs/contributors) of the team repository for everyone who took part.
+| Member | Part |
+|---|---|
+| Manar | Data loading and labelling (`01_data_loading.py`) |
+| Lamar | Text preprocessing and data split (`02_preprocessing.py`) |
+| Samiyah | Training setup and data loaders (`03_model_setup.py`) |
+| Mawadda | BERT fine-tuning (`04_training.py`) |
+| Wareef Saad | Inference and evaluation (`05_inference.py`) |
+| Toleen | CI/CD validation step (`scripts/ci_validation.py`) |
+
+See the [contributors page](https://github.com/manar321R/AI-sentiment-analysis/graphs/contributors) of the team repository for the full history.
